@@ -1,0 +1,26 @@
+[cache_up] VM detectada: 4 vCPUs | 5408 MB RAM
+redis_master_data
+redis_replica_data
+redis_master_data
+redis_replica_data
+[cache_up] Desplegando redis-master...
+2a32f6b07dc76c426e20b182afc8e52d64ced0ca46eafe4bfe109791b043b62b
+[OK] redis-master disponible.
+[cache_up] Desplegando redis-replica...
+fb0640819cee7fe841fe6ba1172fba7953244f4ff6241782ba9eb5f0f686dfab
+[OK] redis-replica disponible.
+[cache_up] Esperando replicacion (180s)...
+[OK] Replicacion completa y roles verificados.
+redis_sentinel_1_data
+[cache_up] Desplegando redis-sentinel-1...
+a9fa647ba167707ed33e820bb927c348a79538642353e1845a06396a007f8fb3
+[OK] redis-sentinel-1 disponible.
+redis_sentinel_2_data
+[cache_up] Desplegando redis-sentinel-2...
+0a488281bce57e350b7da1d6d448220b07b9b53b1e6a0fa003d9c7399119af1b
+[OK] redis-sentinel-2 disponible.
+redis_sentinel_3_data
+[cache_up] Desplegando redis-sentinel-3...
+3515815c8727747b7390dcb2205680586a301c13a2b24e1275157bcb9af5ed88
+[OK] redis-sentinel-3 disponible.
+[cache_up] Verificando quorum...
