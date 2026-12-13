@@ -22,6 +22,15 @@ REDIS_MEM="${REDIS_MEM:-512m}"
 REDIS_MEM_RES="${REDIS_MEM_RES:-256m}"
 REDIS_PIDS="${REDIS_PIDS:-64}"
 
+# Tiempo de espera configurable para la replicacion
+REDIS_SYNC_TIMEOUT="${REDIS_SYNC_TIMEOUT:-180}"
+
+if ! [[ "$REDIS_SYNC_TIMEOUT" =~ ^[1-9][0-9]*$ ]]; then
+    echo "[ERROR] REDIS_SYNC_TIMEOUT debe ser un entero positivo." >&2
+    exit 1
+fi
+
+
 SENTINEL_CPUS="${SENTINEL_CPUS:-0.15}"
 SENTINEL_MEM="${SENTINEL_MEM:-64m}"
 SENTINEL_MEM_RES="${SENTINEL_MEM_RES:-32m}"
@@ -134,25 +143,54 @@ docker run -d \
 
 wait_redis redis-replica 6379
 
-# Esperar sincronizacion de la replica
-echo "[cache_up] Esperando replicacion..."
+# Diagnostico de replicacion
+replication_diagnostics() {
+    for node in redis-master redis-replica; do
+        echo "===== DIAGNOSTICO $node =====" >&2
+        timeout 10s docker inspect -f             'Estado={{.State.Status}} OOMKilled={{.State.OOMKilled}}'             "$node" >&2 || true
+        timeout 10s docker exec "$node"             redis-cli INFO replication >&2 || true
+        timeout 10s docker logs --tail 50 "$node" >&2 || true
+    done
+}
+
+# Esperar sincronizacion completa de la replica
+echo "[cache_up] Esperando replicacion (${REDIS_SYNC_TIMEOUT}s)..."
 
 REPL_OK=0
+DEADLINE=$((SECONDS + REDIS_SYNC_TIMEOUT))
 
-for ((attempt=1; attempt<=60; attempt++)); do
-    if timeout 10s docker exec redis-replica redis-cli INFO replication \
-        | tr -d '\r' | grep -qx 'master_link_status:up'; then
+while (( SECONDS < DEADLINE )); do
+    MASTER_INFO="$(timeout 5s docker exec redis-master         redis-cli INFO replication | tr -d '\r' || true)"
+
+    REPLICA_INFO="$(timeout 5s docker exec redis-replica         redis-cli INFO replication | tr -d '\r' || true)"
+
+    if grep -qx 'role:slave' <<< "$MASTER_INFO" ||
+       grep -qx 'role:master' <<< "$REPLICA_INFO"; then
+        echo "[ERROR] Los roles persistentes no coinciden con la topologia inicial." >&2
+        replication_diagnostics
+        exit 1
+    fi
+
+    if grep -qx 'role:master' <<< "$MASTER_INFO" &&
+       grep -qx 'role:slave' <<< "$REPLICA_INFO" &&
+       grep -qx 'master_host:redis-master' <<< "$REPLICA_INFO" &&
+       grep -qx 'master_link_status:up' <<< "$REPLICA_INFO" &&
+       grep -qx 'master_sync_in_progress:0' <<< "$REPLICA_INFO" &&
+       grep -qx 'connected_slaves:1' <<< "$MASTER_INFO"; then
         REPL_OK=1
         break
     fi
-    sleep 1
+
+    sleep 2
 done
 
 if [ "$REPL_OK" -ne 1 ]; then
-    echo "[ERROR] La replica no se sincronizo." >&2
-    docker logs --tail 30 redis-replica >&2
+    echo "[ERROR] La replica no se sincronizo dentro del tiempo esperado." >&2
+    replication_diagnostics
     exit 1
 fi
+
+echo "[OK] Replicacion completa y roles verificados."
 
 # Tres instancias independientes de Sentinel
 for i in 1 2 3; do

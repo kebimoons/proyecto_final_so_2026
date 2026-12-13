@@ -1,0 +1,60 @@
+2026-12-13T15:22:44-05:00
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS      NAMES
+3515815c8727   redis:7-alpine   "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes   6379/tcp   redis-sentinel-3
+0a488281bce5   redis:7-alpine   "docker-entrypoint.s…"   8 minutes ago   Up 7 minutes   6379/tcp   redis-sentinel-2
+a9fa647ba167   redis:7-alpine   "docker-entrypoint.s…"   8 minutes ago   Up 8 minutes   6379/tcp   redis-sentinel-1
+fb0640819cee   redis:7-alpine   "docker-entrypoint.s…"   8 minutes ago   Up 8 minutes   6379/tcp   redis-replica
+2a32f6b07dc7   redis:7-alpine   "docker-entrypoint.s…"   8 minutes ago   Up 8 minutes   6379/tcp   redis-master
+===== Sentinel 1 =====
+OK 3 usable Sentinels. Quorum and failover authorization can be reached
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:12
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+===== Sentinel 2 =====
+OK 3 usable Sentinels. Quorum and failover authorization can be reached
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:12
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+===== Sentinel 3 =====
+OK 3 usable Sentinels. Quorum and failover authorization can be reached
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:13
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+===== Replica =====
+# Replication
+role:slave
+master_host:redis-master
+master_port:6379
+master_link_status:up
+master_last_io_seconds_ago:0
+master_sync_in_progress:0
+slave_read_repl_offset:253089
+slave_repl_offset:253089
+slave_priority:100
+slave_read_only:1
+replica_announced:1
+connected_slaves:0
+master_failover_state:no-failover
+master_replid:adcc440f258995943a5138f75d5daa7c6c964533
+master_replid2:0000000000000000000000000000000000000000
+master_repl_offset:253089
+second_repl_offset:-1
+repl_backlog_active:1
+repl_backlog_size:1048576
+repl_backlog_first_byte_offset:1
+repl_backlog_histlen:253089
