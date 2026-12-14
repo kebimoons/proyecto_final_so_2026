@@ -6,6 +6,31 @@
 # ==============================================================================
 set -euo pipefail
 
+# Modo de inicializacion
+RESET_CONFIG=0
+
+case "${1:-}" in
+    "")
+        ;;
+    --reset-config)
+        RESET_CONFIG=1
+        ;;
+    *)
+        echo "Uso: $0 [--reset-config]" >&2
+        exit 1
+        ;;
+esac
+
+if [ "$#" -gt 1 ]; then
+    echo "Uso: $0 [--reset-config]" >&2
+    exit 1
+fi
+
+if [ "$RESET_CONFIG" -eq 1 ]; then
+    echo "[AVISO] Se reconstruira la topologia inicial."
+    echo "[AVISO] Usar solo en redespliegues controlados."
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 NET_NAME="ha-net"
@@ -71,13 +96,20 @@ init_config() {
         -v "${volume}:/data" \
         -v "${source}:/seed.conf:ro" \
         "$IMAGE" sh -ec '
-            if [ ! -f "/data/$1" ]; then
+            if [ "$2" = "1" ] && [ -f "/data/$1" ]; then
+                BACKUP="$(mktemp "/data/$1.backup.XXXXXX")"
+                cp -p "/data/$1" "$BACKUP"
+                echo "[backup] $BACKUP"
+            fi
+
+            if [ "$2" = "1" ] || [ ! -f "/data/$1" ]; then
                 cp /seed.conf "/data/$1"
+                echo "[config] Regenerada: /data/$1"
             fi
             chown redis:redis /data "/data/$1"
             chmod 750 /data
             chmod 640 "/data/$1"
-        ' sh "$target"
+        ' sh "$target" "$RESET_CONFIG"
 }
 
 init_config redis_master_data \
@@ -167,6 +199,10 @@ while (( SECONDS < DEADLINE )); do
     if grep -qx 'role:slave' <<< "$MASTER_INFO" ||
        grep -qx 'role:master' <<< "$REPLICA_INFO"; then
         echo "[ERROR] Los roles persistentes no coinciden con la topologia inicial." >&2
+        echo "[ERROR] Posible failover previo." >&2
+        echo "[ERROR] No se modificaran los roles automaticamente." >&2
+        echo "[ERROR] Para reconstruir la cache, retire los contenedores" >&2
+        echo "[ERROR] y ejecute cache_up.sh --reset-config." >&2
         replication_diagnostics
         exit 1
     fi
@@ -223,16 +259,35 @@ done
 echo "[cache_up] Verificando quorum..."
 
 QUORUM_OK=0
+SENTINEL_TIMEOUT="${SENTINEL_TIMEOUT:-180}"
 
-for ((attempt=1; attempt<=60; attempt++)); do
+if ! [[ "$SENTINEL_TIMEOUT" =~ ^[1-9][0-9]*$ ]]; then
+    echo "[ERROR] SENTINEL_TIMEOUT invalido." >&2
+    exit 1
+fi
+
+DEADLINE=$((SECONDS + SENTINEL_TIMEOUT))
+
+while (( SECONDS < DEADLINE )); do
     READY=0
 
     for i in 1 2 3; do
         RESULT="$(timeout 10s docker exec "redis-sentinel-${i}" \
             redis-cli -p 26379 SENTINEL CKQUORUM mymaster || true)"
 
-        if [[ "$RESULT" == "OK 3 usable Sentinels"* ]]; then
+        SENTINEL_INFO="$(timeout 10s docker exec "redis-sentinel-${i}" \
+            redis-cli -p 26379 INFO sentinel | tr -d '\r' || true)"
+
+        MASTER_ADDR="$(timeout 10s docker exec "redis-sentinel-${i}" \
+            redis-cli --raw -p 26379 SENTINEL GET-MASTER-ADDR-BY-NAME mymaster \
+            | tr -d '\r' || true)"
+
+        if [[ "$RESULT" == "OK 3 usable Sentinels"* ]] &&
+           grep -qx 'sentinel_tilt:0' <<< "$SENTINEL_INFO" &&
+           [[ "$MASTER_ADDR" == $'redis-master\n6379' ]]; then
             READY=$((READY + 1))
+        else
+            echo "[AVISO] Sentinel $i aun no esta listo."
         fi
     done
 
@@ -245,28 +300,37 @@ for ((attempt=1; attempt<=60; attempt++)); do
 done
 
 if [ "$QUORUM_OK" -ne 1 ]; then
-    echo "[ERROR] No se confirmo el quorum de los tres Sentinels." >&2
+    echo "[ERROR] Sentinel no alcanzo un estado operativo estable." >&2
+
+    for i in 1 2 3; do
+        echo "===== DIAGNOSTICO SENTINEL $i =====" >&2
+        timeout 10s docker exec "redis-sentinel-${i}" \
+            redis-cli -p 26379 INFO sentinel >&2 || true
+        timeout 10s docker logs --tail 30 \
+            "redis-sentinel-${i}" >&2 || true
+    done
+
     exit 1
 fi
 
 echo "===== REDIS MASTER ====="
-docker exec redis-master redis-cli INFO replication
+timeout 15s docker exec redis-master redis-cli INFO replication
 
 echo "===== REDIS REPLICA ====="
-docker exec redis-replica redis-cli INFO replication
+timeout 15s docker exec redis-replica redis-cli INFO replication
 
 echo "===== SENTINEL MASTER ====="
-docker exec redis-sentinel-1 redis-cli -p 26379 \
+timeout 15s docker exec redis-sentinel-1 redis-cli -p 26379 \
     SENTINEL master mymaster
 
 echo "===== SENTINEL QUORUM ====="
 for i in 1 2 3; do
-    docker exec "redis-sentinel-${i}" redis-cli -p 26379 \
+    timeout 15s docker exec "redis-sentinel-${i}" redis-cli -p 26379 \
         SENTINEL CKQUORUM mymaster
 done
 
 echo "===== CONTENEDORES REDIS ====="
-docker ps --filter name=redis \
+timeout 15s docker ps --filter name=redis \
     --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
 
 echo "[OK] Redis HA desplegado correctamente."
