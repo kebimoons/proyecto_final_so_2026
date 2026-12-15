@@ -1,0 +1,28 @@
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x25a39079a08, max_idle_ns: 440795310461 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: NMI watchdog: Perf NMI watchdog permanently disabled
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: Switched to clocksource kvm-clock
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x25a39079a08, max_idle_ns: 440795310461 ns
+Dec 13 23:15:58 so-ha-prod-VirtualBox kernel: clocksource: Switched to clocksource tsc
+Dec 13 23:16:00 so-ha-prod-VirtualBox kernel: workqueue: do_free_init hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:04 so-ha-prod-VirtualBox systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 13 23:16:06 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:06 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:06 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:06 so-ha-prod-VirtualBox kernel: workqueue: do_free_init hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:10 so-ha-prod-VirtualBox kernel: workqueue: css_killed_work_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:10 so-ha-prod-VirtualBox kernel: workqueue: do_free_init hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:14 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:14 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:18 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_requeue_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:18 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 13 23:16:19 so-ha-prod-VirtualBox kernel: workqueue: blk_mq_requeue_work hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 13 23:25:57 so-ha-prod-VirtualBox kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 4615267055 wd_nsec: 4615266522
+Dec 13 23:27:21 so-ha-prod-VirtualBox kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 45368073723 wd_nsec: 45368068342
+Dec 13 23:29:40 so-ha-prod-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 26s! [io_thd_1:6342]
+Dec 13 23:35:54 so-ha-prod-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 45s! [io_thd_1:6470]
+Dec 13 23:37:37 so-ha-prod-VirtualBox kernel: workqueue: netstamp_clear hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 23:41:28 so-ha-prod-VirtualBox kernel: workqueue: netstamp_clear hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
