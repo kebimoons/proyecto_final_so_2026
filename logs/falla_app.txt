@@ -1,0 +1,9 @@
+[falla:app] Estado previo: app-3 app-2 app-1 
+[falla:app] t=1797295553823 ms: app-1 eliminada (docker kill). nginx debe reenviar a las replicas sanas.
+[falla:app] Estado posterior: app-3 app-2 
+[falla:app] Estado previo: app-3 app-2 app-1 
+[falla:app] t=1797295646426 ms: app-1 eliminada (docker kill). nginx debe reenviar a las replicas sanas.
+[falla:app] Estado posterior: app-3 app-2 
+[falla:app] Estado previo: app-3 app-2 app-1 
+[falla:app] t=1797295676303 ms: app-1 eliminada (docker kill). nginx debe reenviar a las replicas sanas.
+[falla:app] Estado posterior: app-3 app-2 

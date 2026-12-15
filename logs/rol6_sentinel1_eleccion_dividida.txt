@@ -1,0 +1,26 @@
+1:X 15 Dec 2026 01:07:25.162 # +sdown master mymaster redis-master 6379
+1:X 15 Dec 2026 01:07:25.455 # +odown master mymaster redis-master 6379 #quorum 2/2
+1:X 15 Dec 2026 01:07:25.455 # +try-failover master mymaster redis-master 6379
+1:X 15 Dec 2026 01:07:25.457 # +vote-for-leader bc34d08c43242ee10f56711460ddab76db07e61f 4
+1:X 15 Dec 2026 01:07:25.616 * a2421ce1d1e670b7f6767d034cf026c716abd461 voted for a2421ce1d1e670b7f6767d034cf026c716abd461 4
+1:X 15 Dec 2026 01:07:25.982 * 1e804bf7435d9705efae41b88de9de79678a053b voted for 1e804bf7435d9705efae41b88de9de79678a053b 4
+1:X 15 Dec 2026 01:07:35.674 # -failover-abort-not-elected master mymaster redis-master 6379
+1:X 15 Dec 2026 01:07:35.752 * Next failover delay: I will not start a failover before Tue Dec 15 01:09:25 2026
+1:X 15 Dec 2026 01:07:47.440 # +sdown sentinel a2421ce1d1e670b7f6767d034cf026c716abd461 172.18.0.7 26379 @ mymaster redis-master 6379
+1:X 15 Dec 2026 01:08:33.075 # -odown master mymaster redis-master 6379
+1:X 15 Dec 2026 01:08:33.148 # +odown master mymaster redis-master 6379 #quorum 2/2
+1:X 15 Dec 2026 01:10:01.939 # +try-failover master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:01.941 # +vote-for-leader bc34d08c43242ee10f56711460ddab76db07e61f 5
+1:X 15 Dec 2026 01:10:02.020 # -odown master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.097 * 1e804bf7435d9705efae41b88de9de79678a053b voted for bc34d08c43242ee10f56711460ddab76db07e61f 5
+1:X 15 Dec 2026 01:10:02.104 # +odown master mymaster redis-master 6379 #quorum 2/2
+1:X 15 Dec 2026 01:10:02.104 # +elected-leader master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.104 # +failover-state-select-slave master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.197 # +selected-slave slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.197 * +failover-state-send-slaveof-noone slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.272 * +failover-state-wait-promotion slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:02.952 # +failover-state-reconf-slaves master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:03.047 # +failover-end master mymaster redis-master 6379
+1:X 15 Dec 2026 01:10:03.047 # +switch-master mymaster redis-master 6379 redis-replica 6379
+1:X 15 Dec 2026 01:10:13.192 # +sdown slave redis-master:6379 redis-master 6379 @ mymaster redis-replica 6379
+1:X 15 Dec 2026 01:11:25.576 # -sdown sentinel a2421ce1d1e670b7f6767d034cf026c716abd461 172.18.0.7 26379 @ mymaster redis-replica 6379

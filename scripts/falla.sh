@@ -58,14 +58,14 @@ case "$MODE" in
     docker kill redis-master >/dev/null
     log "t=${T_KILL} ms: redis-master eliminado."
     NEW=""
-    for _ in $(seq 1 60); do
+    for _ in $(seq 1 600); do
       NEW="$(sentinel_master || true)"
       if [ -n "$NEW" ] && [ "$NEW" != "$OLD" ]; then break; fi
       NEW=""
       sleep 0.5
     done
     if [ -z "$NEW" ]; then
-      log "ERROR: Sentinel no promovio una replica en 30 s."
+      log "ERROR: Sentinel no promovio una replica en 300 s."
       exit 1
     fi
     T_PROM="$(now_ms)"

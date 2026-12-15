@@ -1,0 +1,12 @@
+=== Resumen sondeo: app_rep1 ===
+URL                         : http://127.0.0.1:8080/api/datos?id=1
+Ventana                     : 20 s (sonda cada ~100 ms)
+Total de sondas             : 135
+Respuestas HTTP 200         : 135
+Errores (!= 200)            : 0
+Disponibilidad              : 100.00 %
+Latencia p50 / p99 (200)    : 1 ms / 512 ms
+Primer fallo (t desde inicio): - ms
+Interrupciones recuperadas  : 0
+MTTR maximo observado       : 0 ms (sin interrupcion: 0 errores)
+Criterio de recuperacion    : 3 respuestas 200 consecutivas

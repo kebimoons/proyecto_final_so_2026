@@ -1,0 +1,3 @@
+[falla:redis] Master actual segun Sentinel: redis-master
+[falla:redis] t=1797295789553 ms: redis-master eliminado.
+[falla:redis] ERROR: Sentinel no promovio una replica en 30 s.
