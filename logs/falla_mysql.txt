@@ -1,0 +1,18 @@
+[falla:mysql] Canario 'canario_1797298196' insertado en mysql-master (columna clave). Filas totales: 1001
+[falla:mysql] Replica sincronizada con el GTID del master (0 = si): 0
+[falla:mysql] t=1797298196952 ms: mysql-master eliminado.
+[falla:mysql] t=1797298197277 ms: mysql-replica promovida a primaria (325 ms despues de la caida).
+[falla:mysql] En la replica promovida: filas=1001 (antes 1001), canario encontrado=1
+[falla:mysql] RESULTADO: 0 perdida de datos (canario presente y conteo intacto).
+[falla:mysql] Canario 'canario_1797298320' insertado en mysql-master (columna clave). Filas totales: 1001
+[falla:mysql] Replica sincronizada con el GTID del master (0 = si): 0
+[falla:mysql] t=1797298321180 ms: mysql-master eliminado.
+[falla:mysql] t=1797298321371 ms: mysql-replica promovida a primaria (191 ms despues de la caida).
+[falla:mysql] En la replica promovida: filas=1001 (antes 1001), canario encontrado=1
+[falla:mysql] RESULTADO: 0 perdida de datos (canario presente y conteo intacto).
+[falla:mysql] Canario 'canario_1797298385' insertado en mysql-master (columna clave). Filas totales: 1001
+[falla:mysql] Replica sincronizada con el GTID del master (0 = si): 0
+[falla:mysql] t=1797298385915 ms: mysql-master eliminado.
+[falla:mysql] t=1797298386108 ms: mysql-replica promovida a primaria (193 ms despues de la caida).
+[falla:mysql] En la replica promovida: filas=1001 (antes 1001), canario encontrado=1
+[falla:mysql] RESULTADO: 0 perdida de datos (canario presente y conteo intacto).

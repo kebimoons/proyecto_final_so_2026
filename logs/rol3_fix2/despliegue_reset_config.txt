@@ -1,0 +1,220 @@
+[AVISO] Se reconstruira la topologia inicial.
+[AVISO] Usar solo en redespliegues controlados.
+[cache_up] VM detectada: 4 vCPUs | 5408 MB RAM
+redis_master_data
+redis_replica_data
+redis_master_data
+[backup] /data/redis.conf.backup.PMNMen
+[config] Regenerada: /data/redis.conf
+redis_replica_data
+[backup] /data/redis.conf.backup.pBPGHM
+[config] Regenerada: /data/redis.conf
+[cache_up] Desplegando redis-master...
+58badec3cc58b1d9d481c96bf09f3389388c1b69306564310b84937eb2c7fd2e
+[OK] redis-master disponible.
+[cache_up] Desplegando redis-replica...
+8912a16a386b4cd486bb07fbe458f289864d5bcf4fffccbf088359fe67989902
+[OK] redis-replica disponible.
+[cache_up] Esperando replicacion (180s)...
+[OK] Replicacion completa y roles verificados.
+redis_sentinel_1_data
+[backup] /data/sentinel.conf.backup.plHCfl
+[config] Regenerada: /data/sentinel.conf
+[cache_up] Desplegando redis-sentinel-1...
+76db1f8937e0374e2eed9c88eddbc7c231303bfdea3c18a84dd54f09de6ef573
+[OK] redis-sentinel-1 disponible.
+redis_sentinel_2_data
+[backup] /data/sentinel.conf.backup.FPdgIB
+[config] Regenerada: /data/sentinel.conf
+[cache_up] Desplegando redis-sentinel-2...
+d4decc3618f39090ea0a2983c8906199f2807a02c5e370b33d704ca4b4d3587b
+[OK] redis-sentinel-2 disponible.
+redis_sentinel_3_data
+[backup] /data/sentinel.conf.backup.NoNJME
+[config] Regenerada: /data/sentinel.conf
+[cache_up] Desplegando redis-sentinel-3...
+2a2b630d64a52a610f460e4625252dc56de2deb24019669c6fde017da2a9dd3b
+[OK] redis-sentinel-3 disponible.
+[cache_up] Verificando quorum...
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[AVISO] Sentinel 1 aun no esta listo.
+[AVISO] Sentinel 2 aun no esta listo.
+[AVISO] Sentinel 3 aun no esta listo.
+[ERROR] Sentinel no alcanzo un estado operativo estable.
+===== DIAGNOSTICO SENTINEL 1 =====
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:11
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+1:X 14 Dec 2026 04:25:48.816 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:X 14 Dec 2026 04:25:48.816 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+1:X 14 Dec 2026 04:25:48.816 * Configuration loaded
+1:X 14 Dec 2026 04:25:48.816 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1:X 14 Dec 2026 04:25:48.816 * monotonic clock: POSIX clock_gettime
+1:X 14 Dec 2026 04:25:48.817 * Running mode=sentinel, port=26379.
+1:X 14 Dec 2026 04:25:48.822 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:48.822 * Sentinel ID is c9c908f64ff0e15c8cf63b6fa9f8949c4a515290
+1:X 14 Dec 2026 04:25:48.822 # +monitor master mymaster redis-master 6379 quorum 2
+1:X 14 Dec 2026 04:25:48.824 * +slave slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:48.828 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:52.030 * +sentinel sentinel 7c2204574a33b7a938b58bed16b7512638ad99e2 172.18.0.5 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:52.039 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:57.153 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:25:57.158 * +sentinel sentinel ea291f08eeb73c62e1c54f9e481b1ed3f68a9745 172.18.0.6 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:57.165 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:26:04.781 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:13.500 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:25.139 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:20.809 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:30.959 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:49.932 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:05.465 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:10.323 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:26.702 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:40.567 # +tilt #tilt mode entered
+===== DIAGNOSTICO SENTINEL 2 =====
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:12
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+1:X 14 Dec 2026 04:25:49.911 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:X 14 Dec 2026 04:25:49.912 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+1:X 14 Dec 2026 04:25:49.912 * Configuration loaded
+1:X 14 Dec 2026 04:25:49.912 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1:X 14 Dec 2026 04:25:49.912 * monotonic clock: POSIX clock_gettime
+1:X 14 Dec 2026 04:25:49.913 * Running mode=sentinel, port=26379.
+1:X 14 Dec 2026 04:25:49.918 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:49.918 * Sentinel ID is 7c2204574a33b7a938b58bed16b7512638ad99e2
+1:X 14 Dec 2026 04:25:49.918 # +monitor master mymaster redis-master 6379 quorum 2
+1:X 14 Dec 2026 04:25:49.921 * +slave slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:49.932 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:50.834 * +sentinel sentinel c9c908f64ff0e15c8cf63b6fa9f8949c4a515290 172.18.0.4 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:50.840 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:57.153 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:25:57.158 * +sentinel sentinel ea291f08eeb73c62e1c54f9e481b1ed3f68a9745 172.18.0.6 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:57.165 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:26:13.498 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:25.141 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:20.807 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:30.956 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:49.932 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:05.466 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:10.323 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:26.699 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:40.567 # +tilt #tilt mode entered
+===== DIAGNOSTICO SENTINEL 3 =====
+# Sentinel
+sentinel_masters:1
+sentinel_tilt:1
+sentinel_tilt_since_seconds:12
+sentinel_running_scripts:0
+sentinel_scripts_queue_length:0
+sentinel_simulate_failure_flags:0
+master0:name=mymaster,status=ok,address=redis-master:6379,slaves=1,sentinels=3
+1:X 14 Dec 2026 04:25:51.069 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:X 14 Dec 2026 04:25:51.069 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+1:X 14 Dec 2026 04:25:51.069 * Configuration loaded
+1:X 14 Dec 2026 04:25:51.070 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1:X 14 Dec 2026 04:25:51.070 * monotonic clock: POSIX clock_gettime
+1:X 14 Dec 2026 04:25:51.070 * Running mode=sentinel, port=26379.
+1:X 14 Dec 2026 04:25:51.075 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:51.075 * Sentinel ID is ea291f08eeb73c62e1c54f9e481b1ed3f68a9745
+1:X 14 Dec 2026 04:25:51.075 # +monitor master mymaster redis-master 6379 quorum 2
+1:X 14 Dec 2026 04:25:51.077 * +slave slave redis-replica:6379 redis-replica 6379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:51.081 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:52.029 * +sentinel sentinel 7c2204574a33b7a938b58bed16b7512638ad99e2 172.18.0.5 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:52.039 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:52.852 * +sentinel sentinel c9c908f64ff0e15c8cf63b6fa9f8949c4a515290 172.18.0.4 26379 @ mymaster redis-master 6379
+1:X 14 Dec 2026 04:25:52.868 * Sentinel new configuration saved on disk
+1:X 14 Dec 2026 04:25:57.154 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:04.790 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:13.501 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:26:25.141 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:20.807 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:30.959 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:27:49.930 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:10.320 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:26.698 # +tilt #tilt mode entered
+1:X 14 Dec 2026 04:28:40.565 # +tilt #tilt mode entered

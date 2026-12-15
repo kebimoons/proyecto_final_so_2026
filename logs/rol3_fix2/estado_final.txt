@@ -1,0 +1,11 @@
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS          PORTS      NAMES
+2a2b630d64a5   redis:7-alpine   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   6379/tcp   redis-sentinel-3
+d4decc3618f3   redis:7-alpine   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   6379/tcp   redis-sentinel-2
+76db1f8937e0   redis:7-alpine   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   6379/tcp   redis-sentinel-1
+8912a16a386b   redis:7-alpine   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   6379/tcp   redis-replica
+58badec3cc58   redis:7-alpine   "docker-entrypoint.s…"   22 minutes ago   Up 22 minutes   6379/tcp   redis-master
+/redis-master NanoCPUs=750000000
+/redis-replica NanoCPUs=750000000
+/redis-sentinel-1 NanoCPUs=150000000
+/redis-sentinel-2 NanoCPUs=150000000
+/redis-sentinel-3 NanoCPUs=150000000

@@ -1,0 +1,10 @@
+[falla:redis] Master actual segun Sentinel: redis-master
+[falla:redis] t=1797296378144 ms: redis-master eliminado.
+[falla:redis] t=1797296390309 ms: Sentinel promovio a redis-replica (promocion en 12165 ms).
+[falla:redis] Rol de redis-replica: master
+[falla:redis] Master actual segun Sentinel: redis-master
+[falla:redis] t=1797296675964 ms: redis-master eliminado.
+[falla:redis] ERROR: Sentinel no promovio una replica en 30 s.
+[falla:redis] Master actual segun Sentinel: redis-master
+[falla:redis] t=1797296835203 ms: redis-master eliminado.
+[falla:redis] ERROR: Sentinel no promovio una replica en 30 s.
